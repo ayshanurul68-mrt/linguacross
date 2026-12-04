@@ -1,0 +1,333 @@
+
+<section class="about-page">
+
+  <div class="info-heading">
+    <h1>Tentang Kami<span>.</span></h1>
+    <p>Mengenali LinguaCross</p>
+  </div>
+
+  <div class="about-intro">
+    <span class="about-label">LINGUACROSS</span>
+
+    <h2>Apa itu LinguaCross?</h2>
+
+    <p>
+      LinguaCross merupakan sebuah aplikasi web yang
+      dibangunkan untuk menganalisis perkataan
+      <i>false friends</i> antara dialek Melayu Kelantan
+      dan bahasa Jepun.
+    </p>
+
+    <p>
+      Aplikasi ini menyediakan perbandingan perkataan
+      dari segi sebutan dan makna sebagai bahan
+      rujukan kepada pengguna.
+    </p>
+  </div>
+
+  <div class="about-grid">
+
+    <!-- Fenomena False Friends -->
+
+    <article class="about-card clickable-card"
+             tabindex="0"
+             role="button"
+             (click)="openModal('phenomenon')"
+             (keydown.enter)="openModal('phenomenon')"
+             (keydown.space)="$event.preventDefault(); openModal('phenomenon')">
+
+      <div class="about-icon">
+        <svg width="26" height="26"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/>
+          <path d="M8 7h8M8 11h6"/>
+        </svg>
+      </div>
+
+      <h2>Fenomena <i>False Friends</i></h2>
+
+      <p>
+        Mengenali fenomena persamaan bunyi perkataan
+        yang membawa makna berbeza antara bahasa.
+      </p>
+
+      <span class="learn-more">
+        Ketahui lebih lanjut →
+      </span>
+
+    </article>
+
+    <!-- Tujuan Pembangunan -->
+
+    <article class="about-card clickable-card"
+             tabindex="0"
+             role="button"
+             (click)="openModal('purpose')"
+             (keydown.enter)="openModal('purpose')"
+             (keydown.space)="$event.preventDefault(); openModal('purpose')">
+
+      <div class="about-icon">
+        <svg width="26" height="26"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="12" cy="12" r="1"/>
+        </svg>
+      </div>
+
+      <h2>Tujuan Pembangunan</h2>
+
+      <p>
+        Memahami tujuan pembangunan LinguaCross
+        sebagai aplikasi analisis dan rujukan bahasa.
+      </p>
+
+      <span class="learn-more">
+        Ketahui lebih lanjut →
+      </span>
+
+    </article>
+
+    <!-- Sasaran Pengguna -->
+
+    <article class="about-card clickable-card"
+             tabindex="0"
+             role="button"
+             (click)="openModal('users')"
+             (keydown.enter)="openModal('users')"
+             (keydown.space)="$event.preventDefault(); openModal('users')">
+
+      <div class="about-icon">
+        <svg width="26" height="26"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round">
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+          <path d="M17 4a4 4 0 0 1 0 8"/>
+          <path d="M18 15a6 6 0 0 1 4 6"/>
+        </svg>
+      </div>
+
+      <h2>Sasaran Pengguna</h2>
+
+      <p>
+        Mengenali golongan pengguna yang boleh
+        memanfaatkan aplikasi LinguaCross.
+      </p>
+
+      <span class="learn-more">
+        Ketahui lebih lanjut →
+      </span>
+
+    </article>
+
+    <!-- Latar Belakang Projek -->
+
+    <article class="about-card clickable-card"
+             tabindex="0"
+             role="button"
+             (click)="openModal('background')"
+             (keydown.enter)="openModal('background')"
+             (keydown.space)="$event.preventDefault(); openModal('background')">
+
+      <div class="about-icon">
+        <svg width="26" height="26"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+          <path d="M22 10v7"/>
+        </svg>
+      </div>
+
+      <h2>Latar Belakang Projek</h2>
+
+      <p>
+        Mengenali latar belakang pembangunan
+        LinguaCross sebagai Projek Tahun Akhir.
+      </p>
+
+      <span class="learn-more">
+        Ketahui lebih lanjut →
+      </span>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- Modal Pop-up -->
+
+@if (activeModal) {
+
+  <div class="about-modal-overlay"
+       (click)="closeModal()">
+
+    <div class="about-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="about-modal-title"
+         (click)="$event.stopPropagation()">
+
+      <button class="about-modal-close"
+              aria-label="Tutup"
+              (click)="closeModal()">
+        ×
+      </button>
+
+      <!-- Fenomena False Friends -->
+
+      @if (activeModal === 'phenomenon') {
+
+        <span class="about-modal-label">
+          LINGUISTIK
+        </span>
+
+        <h2 id="about-modal-title">
+          Fenomena <i>False Friends</i>
+        </h2>
+
+        <p>
+          Fenomena <i>false friends</i> merujuk kepada
+          perkataan dalam bahasa yang berlainan yang
+          mempunyai persamaan dari segi bunyi atau
+          ejaan tetapi membawa makna yang berbeza.
+        </p>
+
+        <p>
+          Persamaan ini boleh menyebabkan kekeliruan
+          dalam memahami maksud sesuatu perkataan,
+          khususnya dalam pembelajaran bahasa asing.
+        </p>
+
+        <p>
+          LinguaCross memfokuskan fenomena ini antara
+          dialek Melayu Kelantan dan bahasa Jepun
+          melalui perbandingan sebutan dan makna
+          perkataan.
+        </p>
+
+      }
+
+      <!-- Tujuan Pembangunan -->
+
+      @if (activeModal === 'purpose') {
+
+        <span class="about-modal-label">
+          OBJEKTIF
+        </span>
+
+        <h2 id="about-modal-title">
+          Tujuan Pembangunan
+        </h2>
+
+        <p>
+          LinguaCross dibangunkan untuk membantu
+          pengguna mengenal pasti perkataan
+          <i>false friends</i> antara dialek Melayu
+          Kelantan dan bahasa Jepun.
+        </p>
+
+        <p>
+          Aplikasi ini menyediakan 53 pasangan
+          perkataan yang boleh dibandingkan dari
+          segi sebutan dan makna.
+        </p>
+
+        <p>
+          Fungsi carian dan navigasi mengikut abjad
+          turut disediakan bagi memudahkan pengguna
+          mendapatkan maklumat perkataan.
+        </p>
+
+      }
+
+      <!-- Sasaran Pengguna -->
+
+      @if (activeModal === 'users') {
+
+        <span class="about-modal-label">
+          PENGGUNA
+        </span>
+
+        <h2 id="about-modal-title">
+          Sasaran Pengguna
+        </h2>
+
+        <p>
+          LinguaCross dibangunkan sebagai bahan
+          rujukan kepada pelbagai golongan pengguna
+          yang berminat dalam bidang bahasa.
+        </p>
+
+        <ul>
+          <li>Pelajar bahasa Jepun.</li>
+          <li>Pelajar dan penyelidik linguistik.</li>
+          <li>Penutur dialek Melayu Kelantan.</li>
+          <li>Pendidik bahasa.</li>
+          <li>Masyarakat umum yang berminat dalam
+            perbandingan bahasa.</li>
+        </ul>
+
+      }
+
+      <!-- Latar Belakang Projek -->
+
+      @if (activeModal === 'background') {
+
+        <span class="about-modal-label">
+          PROJEK TAHUN AKHIR
+        </span>
+
+        <h2 id="about-modal-title">
+          Latar Belakang Projek
+        </h2>
+
+        <p>
+          LinguaCross merupakan sebuah Projek Tahun
+          Akhir bagi program Sarjana Muda Linguistik
+          dan Teknologi Maklumat di Universiti Utara
+          Malaysia (UUM).
+        </p>
+
+        <p>
+          Projek ini menggabungkan bidang linguistik
+          dan teknologi maklumat melalui pembangunan
+          aplikasi web yang memfokuskan analisis
+          perkataan <i>false friends</i>.
+        </p>
+
+        <p>
+          Pembangunan aplikasi ini bertujuan
+          menyediakan bahan rujukan bahasa yang
+          mudah diakses dan digunakan.
+        </p>
+
+      }
+
+      <button class="about-modal-done"
+              (click)="closeModal()">
+        Tutup
+      </button>
+
+    </div>
+
+  </div>
+
+}

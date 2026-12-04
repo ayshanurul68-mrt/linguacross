@@ -1,0 +1,407 @@
+
+<section class="search-section">
+
+  <div class="crossed-flags">
+    <div class="flag-pole kelantan-pole">
+      <img src="images/kelantan.png"
+           alt="Bendera Kelantan"
+           class="flag-image">
+    </div>
+
+    <div class="flag-pole japan-pole">
+      <img src="images/japan.png"
+           alt="Bendera Jepun"
+           class="flag-image">
+    </div>
+  </div>
+
+  <h1>LinguaCross<span>.</span></h1>
+
+  <p class="hero-tagline">
+    Bridging Words, Building References
+  </p>
+
+  <div class="hero-description">
+    <h2>Bunyi hampir sama, makna berbeza.</h2>
+
+    <p>
+      Terokai perkataan <i>false friends</i> antara
+      dialek Melayu Kelantan dan bahasa Jepun.
+    </p>
+  </div>
+
+  <div class="search-box">
+
+    <svg class="search-icon"
+         width="22"
+         height="22"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M16 16L21 21"></path>
+
+    </svg>
+
+    <input
+      type="text"
+      placeholder="Cari perkataan..."
+      aria-label="Cari perkataan"
+      [(ngModel)]="searchQuery"
+      (ngModelChange)="onSearchChange()"
+      (keyup.enter)="wordSection.scrollIntoView({ behavior: 'smooth' })"
+    />
+
+    @if (searchQuery) {
+      <button
+        class="detail-btn"
+        (click)="clearSearch()"
+        aria-label="Kosongkan carian">
+        ×
+      </button>
+    }
+
+    <button
+      class="search-btn"
+      (click)="wordSection.scrollIntoView({ behavior: 'smooth' })">
+      Cari
+    </button>
+
+  </div>
+
+</section>
+
+
+<section class="word-section" #wordSection>
+
+  <div class="home-alphabet">
+
+    <h3 class="alphabet-label">
+      Terokai mengikut abjad
+    </h3>
+
+    <nav class="alphabet-nav" aria-label="Navigasi abjad">
+
+      @for (letter of alphabet; track letter) {
+
+        <button
+          type="button"
+          class="alphabet-btn"
+          [class.selected]="selectedLetter === letter"
+          [attr.aria-pressed]="selectedLetter === letter"
+          [disabled]="!hasLetter(letter)"
+          (click)="selectLetter(letter)">
+
+          {{ letter }}
+
+        </button>
+
+      }
+
+    </nav>
+
+  </div>
+
+
+  <div class="section-header">
+
+    @if (searchQuery.trim()) {
+
+      <h2>Hasil Carian</h2>
+
+    } @else if (selectedLetter) {
+
+      <h2>Perkataan bermula dengan {{ selectedLetter }}</h2>
+
+    } @else {
+
+      <h2>Pratonton Perkataan</h2>
+
+    }
+
+    @if (selectedLetter || searchQuery.trim()) {
+
+      <button
+        class="reset-filter-btn"
+        type="button"
+        (click)="resetFilter()">
+
+        Set Semula
+
+      </button>
+
+    }
+
+  </div>
+
+
+  @if (audioService.errorMessage()) {
+
+    <p class="audio-error" role="alert">
+      {{ audioService.errorMessage() }}
+    </p>
+
+  }
+
+
+  <div class="dictionary-list">
+
+    @for (word of displayedWords; track word.id) {
+
+      <article class="comparison-card">
+
+        <div class="comparison-languages">
+
+          <div class="language-left">
+
+            <img src="images/kelantan.png"
+                 alt="Bendera Kelantan">
+
+            <span>Dialek Melayu Kelantan</span>
+
+          </div>
+
+          <div class="language-right">
+
+            <img src="images/japan.png"
+                 alt="Bendera Jepun">
+
+            <span>Bahasa Jepun</span>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison-words">
+
+          <!-- DIALEK MELAYU KELANTAN -->
+
+          <div class="word-left">
+
+            <div class="word-audio-group">
+
+              <h3>[{{ word.kelantan }}]</h3>
+
+              <button
+                type="button"
+                class="audio-btn"
+                [class.playing]="isPlaying(word.kelantanAudio)"
+                [attr.aria-pressed]="isPlaying(word.kelantanAudio)"
+                [attr.aria-label]="
+                  isPlaying(word.kelantanAudio)
+                    ? 'Hentikan audio dialek Melayu Kelantan'
+                    : 'Dengar sebutan ' + word.kelantan
+                "
+                [attr.title]="
+                  isPlaying(word.kelantanAudio)
+                    ? 'Hentikan audio'
+                    : 'Dengar sebutan'
+                "
+                (click)="playAudio(word.kelantanAudio)">
+
+                @if (isPlaying(word.kelantanAudio)) {
+
+                  <svg width="22"
+                       height="22"
+                       viewBox="0 0 24 24"
+                       fill="currentColor"
+                       aria-hidden="true">
+
+                    <rect x="6"
+                          y="6"
+                          width="12"
+                          height="12"
+                          rx="2"/>
+
+                  </svg>
+
+                } @else {
+
+                  <svg width="22"
+                       height="22"
+                       viewBox="0 0 24 24"
+                       fill="none"
+                       stroke="currentColor"
+                       stroke-width="1.8"
+                       stroke-linecap="round"
+                       stroke-linejoin="round"
+                       aria-hidden="true">
+
+                    <path d="M11 5L6 9H3V15H6L11 19V5Z"/>
+                    <path d="M15.5 8.5A5 5 0 0 1 15.5 15.5"/>
+                    <path d="M19 5A10 10 0 0 1 19 19"/>
+
+                  </svg>
+
+                }
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- SIMBOL PERBANDINGAN -->
+
+          <div class="comparison-symbol">
+
+            <svg width="24"
+                 height="24"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <path d="M8 3L4 7L8 11"/>
+              <path d="M4 7H20"/>
+              <path d="M16 13L20 17L16 21"/>
+              <path d="M20 17H4"/>
+
+            </svg>
+
+          </div>
+
+
+          <!-- BAHASA JEPUN -->
+
+          <div class="word-right">
+
+            <div class="word-audio-group">
+
+              <h3 lang="ja">{{ word.japanese }}</h3>
+
+              <button
+                type="button"
+                class="audio-btn"
+                [class.playing]="isPlaying(word.japaneseAudio)"
+                [attr.aria-pressed]="isPlaying(word.japaneseAudio)"
+                [attr.aria-label]="
+                  isPlaying(word.japaneseAudio)
+                    ? 'Hentikan audio bahasa Jepun'
+                    : 'Dengar sebutan ' + word.romaji
+                "
+                [attr.title]="
+                  isPlaying(word.japaneseAudio)
+                    ? 'Hentikan audio'
+                    : 'Dengar sebutan'
+                "
+                (click)="playAudio(word.japaneseAudio)">
+
+                @if (isPlaying(word.japaneseAudio)) {
+
+                  <svg width="22"
+                       height="22"
+                       viewBox="0 0 24 24"
+                       fill="currentColor"
+                       aria-hidden="true">
+
+                    <rect x="6"
+                          y="6"
+                          width="12"
+                          height="12"
+                          rx="2"/>
+
+                  </svg>
+
+                } @else {
+
+                  <svg width="22"
+                       height="22"
+                       viewBox="0 0 24 24"
+                       fill="none"
+                       stroke="currentColor"
+                       stroke-width="1.8"
+                       stroke-linecap="round"
+                       stroke-linejoin="round"
+                       aria-hidden="true">
+
+                    <path d="M11 5L6 9H3V15H6L11 19V5Z"/>
+                    <path d="M15.5 8.5A5 5 0 0 1 15.5 15.5"/>
+                    <path d="M19 5A10 10 0 0 1 19 19"/>
+
+                  </svg>
+
+                }
+
+              </button>
+
+            </div>
+
+            <span>{{ word.romaji }}</span>
+
+          </div>
+
+        </div>
+
+
+        <!-- PERBANDINGAN MAKNA -->
+
+        <div class="comparison-meanings">
+
+          <p class="meaning-left">
+            {{ word.kelantanMeaning }}
+          </p>
+
+          <span class="not-equal"
+                aria-label="Tidak sama makna">
+            ≠
+          </span>
+
+          <p class="meaning-right">
+            {{ word.japaneseMeaning }}
+          </p>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <div class="empty-state">
+
+        <h3>Perkataan tidak dijumpai</h3>
+
+        <p>Cuba cari menggunakan perkataan lain.</p>
+
+        <button
+          class="search-btn"
+          routerLink="/words">
+
+          Lihat semua perkataan
+
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+
+  @if (!searchQuery.trim() && !selectedLetter) {
+
+    <div class="view-all-container">
+
+      <button
+        class="view-all-btn"
+        routerLink="/words">
+
+        Senarai Perkataan →
+
+      </button>
+
+    </div>
+
+  }
+
+</section>
