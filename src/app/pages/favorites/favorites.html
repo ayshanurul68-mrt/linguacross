@@ -1,0 +1,363 @@
+<section class="word-section favorites-page">
+
+  <div class="info-heading">
+
+    <h2>Perkataan Kegemaran</h2>
+
+    <p>
+      Simpan perkataan pilihan anda untuk memudahkan
+      rujukan dan pembelajaran pada masa akan datang.
+    </p>
+
+  </div>
+
+  <!-- JUMLAH KEGEMARAN -->
+
+  <div class="section-header">
+
+    <h2>Senarai Kegemaran</h2>
+
+    <span>{{ favoriteCount }} pasangan perkataan</span>
+
+  </div>
+
+  <!-- MESEJ RALAT AUDIO -->
+
+  @if (audioService.errorMessage()) {
+
+    <p class="audio-error" role="alert">
+      {{ audioService.errorMessage() }}
+    </p>
+
+  }
+
+  <!-- SENARAI KEGEMARAN -->
+
+  <div class="dictionary-list">
+
+    @for (word of favoriteWords; track word.id) {
+
+      <article class="comparison-card">
+
+        <!-- LABEL BAHASA -->
+
+        <div class="comparison-languages">
+
+          <div class="language-left">
+
+            <img
+              src="images/kelantan.png"
+              alt="Bendera Kelantan">
+
+            <span>Dialek Melayu Kelantan</span>
+
+          </div>
+
+          <div class="language-right">
+
+            <img
+              src="images/japan.png"
+              alt="Bendera Jepun">
+
+            <span>Bahasa Jepun</span>
+
+          </div>
+
+        </div>
+
+        <!-- PERBANDINGAN PERKATAAN -->
+
+        <div class="comparison-words">
+
+          <!-- DIALEK MELAYU KELANTAN -->
+
+          <div class="word-left">
+
+            <div class="word-audio-group">
+
+              <h3>[{{ word.kelantan }}]</h3>
+
+              <button
+                type="button"
+                class="audio-btn"
+                [class.playing]="isPlaying(word.kelantanAudio)"
+                [attr.aria-pressed]="isPlaying(word.kelantanAudio)"
+                [attr.aria-label]="
+                  isPlaying(word.kelantanAudio)
+                    ? 'Hentikan audio dialek Melayu Kelantan'
+                    : 'Dengar sebutan ' + word.kelantan
+                "
+                [attr.title]="
+                  isPlaying(word.kelantanAudio)
+                    ? 'Hentikan audio'
+                    : 'Dengar sebutan'
+                "
+                (click)="playAudio(word.kelantanAudio)">
+
+                @if (isPlaying(word.kelantanAudio)) {
+
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true">
+
+                    <rect
+                      x="6"
+                      y="6"
+                      width="12"
+                      height="12"
+                      rx="2"/>
+
+                  </svg>
+
+                } @else {
+
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="M11 5L6 9H3V15H6L11 19V5Z"/>
+                    <path d="M15.5 8.5A5 5 0 0 1 15.5 15.5"/>
+                    <path d="M19 5A10 10 0 0 1 19 19"/>
+
+                  </svg>
+
+                }
+
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- SIMBOL PERBANDINGAN -->
+
+          <div class="comparison-symbol">
+
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+
+              <path d="M8 3L4 7L8 11"/>
+              <path d="M4 7H20"/>
+              <path d="M16 13L20 17L16 21"/>
+              <path d="M20 17H4"/>
+
+            </svg>
+
+          </div>
+
+          <!-- BAHASA JEPUN -->
+
+          <div class="word-right">
+
+            <div class="word-audio-group">
+
+              <h3 lang="ja">{{ word.japanese }}</h3>
+
+              <button
+                type="button"
+                class="audio-btn"
+                [class.playing]="isPlaying(word.japaneseAudio)"
+                [attr.aria-pressed]="isPlaying(word.japaneseAudio)"
+                [attr.aria-label]="
+                  isPlaying(word.japaneseAudio)
+                    ? 'Hentikan audio bahasa Jepun'
+                    : 'Dengar sebutan ' + word.romaji
+                "
+                [attr.title]="
+                  isPlaying(word.japaneseAudio)
+                    ? 'Hentikan audio'
+                    : 'Dengar sebutan'
+                "
+                (click)="playAudio(word.japaneseAudio)">
+
+                @if (isPlaying(word.japaneseAudio)) {
+
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true">
+
+                    <rect
+                      x="6"
+                      y="6"
+                      width="12"
+                      height="12"
+                      rx="2"/>
+
+                  </svg>
+
+                } @else {
+
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="M11 5L6 9H3V15H6L11 19V5Z"/>
+                    <path d="M15.5 8.5A5 5 0 0 1 15.5 15.5"/>
+                    <path d="M19 5A10 10 0 0 1 19 19"/>
+
+                  </svg>
+
+                }
+
+              </button>
+
+            </div>
+
+            <span>{{ word.romaji }}</span>
+
+          </div>
+
+        </div>
+
+        <!-- PERBANDINGAN MAKNA -->
+
+        <div class="comparison-meanings">
+
+          <p class="meaning-left">
+            {{ word.kelantanMeaning }}
+          </p>
+
+          <span
+            class="not-equal"
+            aria-label="Tidak sama makna">
+
+            ≠
+
+          </span>
+
+          <p class="meaning-right">
+            {{ word.japaneseMeaning }}
+          </p>
+
+        </div>
+
+        <!-- IKON KEGEMARAN -->
+
+        <div class="favorite-actions">
+
+          <button
+            type="button"
+            class="favorite-btn"
+            [class.is-favorite]="isFavorite(word.id)"
+            [attr.aria-pressed]="isFavorite(word.id)"
+            [attr.aria-label]="
+              'Buang ' + word.kelantan + ' daripada kegemaran'
+            "
+            title="Buang daripada kegemaran"
+            (click)="toggleFavorite(word.id)">
+
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              [attr.fill]="isFavorite(word.id) ? 'currentColor' : 'none'"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+
+              <path d="M20.84 4.61
+                       a5.5 5.5 0 0 0-7.78 0
+                       L12 5.67
+                       l-1.06-1.06
+                       a5.5 5.5 0 0 0-7.78 7.78
+                       l1.06 1.06
+                       L12 21.23
+                       l7.78-7.78
+                       1.06-1.06
+                       a5.5 5.5 0 0 0 0-7.78z"/>
+
+            </svg>
+
+          </button>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <!-- PAPARAN KEGEMARAN KOSONG -->
+
+      <div class="empty-state favorites-empty">
+
+        <div class="empty-favorite-icon">
+
+          <svg
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="M20.84 4.61
+                     a5.5 5.5 0 0 0-7.78 0
+                     L12 5.67
+                     l-1.06-1.06
+                     a5.5 5.5 0 0 0-7.78 7.78
+                     l1.06 1.06
+                     L12 21.23
+                     l7.78-7.78
+                     1.06-1.06
+                     a5.5 5.5 0 0 0 0-7.78z"/>
+
+          </svg>
+
+        </div>
+
+        <h3>Belum ada perkataan kegemaran</h3>
+
+        <p>
+          Tekan ikon hati pada perkataan pilihan anda
+          untuk menyimpannya di sini.
+        </p>
+
+        <button
+          type="button"
+          class="search-btn"
+          routerLink="/words">
+
+          Terokai Perkataan
+
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

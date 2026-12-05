@@ -3168,3 +3168,232 @@ app-root:has(app-about) .back-to-top {
   }
 
 }
+
+/* ========================================
+   LINGUACROSS - FAVORITE BUTTON
+======================================== */
+
+.favorite-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #88111d;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.favorite-btn svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.favorite-btn:hover {
+  background: #fce9ed;
+  transform: scale(1.08);
+}
+
+.favorite-btn:active {
+  transform: scale(0.9);
+}
+
+.favorite-btn.is-favorite {
+  color: #88111d;
+  animation: favoritePop 0.3s ease;
+}
+
+.favorite-btn:focus-visible {
+  outline: 2px solid #88111d;
+  outline-offset: 3px;
+}
+
+/* ANIMASI IKON HATI */
+
+@keyframes favoritePop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* PAPARAN TELEFON */
+
+@media (max-width: 768px) {
+
+  .favorite-actions {
+    margin-top: 6px;
+  }
+
+  .favorite-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .favorite-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+}
+
+/* AKSESIBILITI */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .favorite-btn {
+    animation: none;
+    transition: none;
+  }
+
+}
+
+/* ========================================
+   NAVBAR UPDATE - 5 MENU
+======================================== */
+
+@media (min-width: 769px) {
+
+  .navbar nav.animated-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .navbar .nav-indicator {
+    width: calc((100% - 10px) / 5);
+  }
+
+  .navbar {
+    gap: 20px;
+  }
+
+  .navbar .brand {
+    flex-shrink: 0;
+  }
+
+  /* Laman Utama */
+
+  .animated-nav:has(button:nth-of-type(1).active)
+  .nav-indicator {
+    transform: translateX(0);
+  }
+
+  /* Senarai Perkataan */
+
+  .animated-nav:has(button:nth-of-type(2).active)
+  .nav-indicator {
+    transform: translateX(100%);
+  }
+
+  /* Kegemaran */
+
+  .animated-nav:has(button:nth-of-type(3).active)
+  .nav-indicator {
+    transform: translateX(200%);
+  }
+
+  /* Tentang Kami */
+
+  .animated-nav:has(button:nth-of-type(4).active)
+  .nav-indicator {
+    transform: translateX(300%);
+  }
+
+  /* Hubungi Kami */
+
+  .animated-nav:has(button:nth-of-type(5).active)
+  .nav-indicator {
+    transform: translateX(400%);
+  }
+
+}
+
+/* PAPARAN DESKTOP KECIL DAN TABLET */
+
+@media (min-width: 769px) and (max-width: 1200px) {
+
+  .navbar {
+    padding: 18px 3%;
+    gap: 12px;
+  }
+
+  .navbar .brand {
+    font-size: 20px;
+  }
+
+  .navbar .animated-nav button {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+}
+
+/* ========================================
+   BACK TO TOP - PAGE VISIBILITY
+======================================== */
+
+/* Sembunyikan pada Tentang Kami dan Hubungi Kami */
+
+app-root:has(app-about) .back-to-top,
+app-root:has(app-contact) .back-to-top {
+  display: none !important;
+}
+
+/* Paparkan pada halaman Kegemaran */
+
+app-root:has(app-favorites) .back-to-top {
+  display: flex !important;
+}
+
+/* ========================================
+   FAVORITES PAGE - HEADING ALIGNMENT
+======================================== */
+
+app-favorites .info-heading {
+  padding: 60px 24px 20px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+app-favorites .info-heading h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #88111d;
+}
+
+/* PAPARAN DESKTOP */
+
+@media (min-width: 1024px) {
+
+  app-favorites .info-heading h2 {
+    font-size: 32px;
+  }
+
+}
+
+/* LinguaCross Tagline */
+
+.search-section .hero-tagline {
+  font-style: italic;
+}

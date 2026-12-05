@@ -1,6 +1,7 @@
 import { Component, inject, OnDestroy } from '@angular/core';
 import { WORDS, FalseFriend } from '../../data/words';
 import { AudioService } from '../../services/audio.service';
+import { FavoritesService } from '../../services/favorites';
 
 @Component({
   selector: 'app-words',
@@ -10,10 +11,13 @@ import { AudioService } from '../../services/audio.service';
 })
 export class Words implements OnDestroy {
   readonly audioService = inject(AudioService);
+  readonly favoritesService = inject(FavoritesService);
 
   words: FalseFriend[] = WORDS;
 
   alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  // NORMALISASI TEKS
 
   normalizeText(text: string): string {
     return text
@@ -32,11 +36,15 @@ export class Words implements OnDestroy {
     return this.normalizeText(word.kelantan);
   }
 
+  // SUSUNAN PERKATAAN
+
   get filteredWords(): FalseFriend[] {
     return [...this.words].sort((a, b) =>
       this.getDisplayWord(a).localeCompare(this.getDisplayWord(b), 'ms'),
     );
   }
+
+  // NAVIGASI ABJAD
 
   getFirstLetter(word: FalseFriend): string {
     return this.getDisplayWord(word).charAt(0).toUpperCase();
@@ -57,6 +65,16 @@ export class Words implements OnDestroy {
         block: 'start',
       });
     }
+  }
+
+  // FUNGSI KEGEMARAN
+
+  toggleFavorite(id: number): void {
+    this.favoritesService.toggleFavorite(id);
+  }
+
+  isFavorite(id: number): boolean {
+    return this.favoritesService.isFavorite(id);
   }
 
   // AUDIO PLAYBACK

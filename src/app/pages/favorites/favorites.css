@@ -1,0 +1,105 @@
+/* ========================================
+   LINGUACROSS - FAVORITES PAGE
+======================================== */
+
+:host {
+  display: block;
+  animation: pageFadeIn 0.5s ease-out both;
+}
+
+.favorites-page {
+  min-height: 65vh;
+}
+
+/* EMPTY STATE */
+
+.favorites-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  background: #ffffff;
+  border: 1px solid #e8d8d5;
+  border-radius: 20px;
+}
+
+.empty-favorite-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: #fce9ed;
+  color: #88111d;
+}
+
+.favorites-empty h3 {
+  color: #88111d;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.favorites-empty p {
+  max-width: 420px;
+  color: #82636a;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+
+.favorites-empty .search-btn {
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* PAPARAN TELEFON */
+
+@media (max-width: 768px) {
+
+  .favorites-empty {
+    padding: 40px 20px;
+    border-radius: 16px;
+  }
+
+  .empty-favorite-icon {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 20px;
+  }
+
+  .empty-favorite-icon svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .favorites-empty h3 {
+    font-size: 18px;
+  }
+
+  .favorites-empty p {
+    font-size: 13px;
+  }
+
+  .favorites-empty .search-btn {
+    font-size: 13px;
+    padding: 12px 22px;
+  }
+
+}
+
+/* AKSESIBILITI */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host {
+    animation: none;
+  }
+
+}
