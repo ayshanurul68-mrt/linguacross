@@ -3397,3 +3397,127 @@ app-favorites .info-heading h2 {
 .search-section .hero-tagline {
   font-style: italic;
 }
+
+/* =========================================
+   COMPACT WORD CARDS — DESKTOP
+   ========================================= */
+
+@media (min-width: 769px) {
+
+  /* Lebar bahagian senarai perkataan */
+  .word-section {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  /* Saiz kad perkataan */
+  .comparison-card {
+    width: 100%;
+    max-width: 1050px;
+    min-height: unset;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 22px 28px;
+    box-sizing: border-box;
+    border-radius: 16px;
+  }
+
+  /* Jarak antara kad */
+  .dictionary-list {
+    gap: 18px;
+  }
+
+  /* Label bahasa */
+  .comparison-languages {
+    margin-bottom: 12px;
+  }
+
+  .comparison-languages span {
+    font-size: 13px;
+  }
+
+  /* Bahagian perkataan utama */
+  .comparison-words {
+    padding: 8px 0 14px;
+    margin-bottom: 0;
+  }
+
+  .comparison-words h3 {
+    font-size: 32px;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  /* Tulisan romaji */
+  .word-right > span {
+    font-size: 14px;
+  }
+
+  /* Butang audio */
+  .comparison-card .audio-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .comparison-card .audio-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  /* Bahagian maksud perkataan */
+  .comparison-meanings {
+    padding-top: 14px;
+    padding-bottom: 0;
+  }
+
+  .comparison-meanings p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Ikon kegemaran */
+  .favorite-actions {
+    margin-top: 2px;
+  }
+
+  .favorite-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .favorite-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* Compact Card Refinement */
+@media (min-width: 769px) {
+
+  .comparison-card {
+    padding: 18px 28px;
+  }
+
+  .comparison-languages {
+    margin-bottom: 6px;
+  }
+
+  .comparison-words {
+    padding: 4px 0 8px;
+  }
+
+  .comparison-meanings {
+    padding-top: 10px;
+  }
+
+  .favorite-actions {
+    margin-top: 0;
+  }
+
+  .dictionary-list {
+    gap: 16px;
+  }
+}
